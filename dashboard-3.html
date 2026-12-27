@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KING CARD — Dashboard</title>
+<style>
+:root{--bg:#05060b;--panel:#0e111b;--line:#222838;--muted:#858da1;--text:#f5f6fb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif}
+header{height:70px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;border-bottom:1px solid var(--line);background:#090b12;position:sticky;top:0;z-index:5}
+.brand{font-size:21px;font-weight:800}.brand span{color:#9a78ff}.right{display:flex;align-items:center;gap:12px}.balance-pill{border:1px solid var(--line);background:var(--panel);padding:10px 14px;border-radius:12px;font-weight:700}.menu-btn{border:1px solid var(--line);background:#10131e;color:white;border-radius:13px;width:44px;height:44px;font-size:24px;cursor:pointer}
+.layout{display:flex;max-width:1250px;margin:auto}.sidebar{width:220px;flex-shrink:0;padding:22px 14px;border-right:1px solid var(--line);min-height:calc(100vh - 70px);background:#090b12}.sidebar a{display:block;color:#aeb4c5;text-decoration:none;padding:14px 15px;border-radius:11px;margin-bottom:7px;font-size:14px}.sidebar a.active,.sidebar a:hover{background:#21183c;color:white}.main{padding:24px;width:100%;min-width:0}
+.welcome{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:20px}.welcome h1{font-size:25px;margin:0 0 7px}.welcome p{color:var(--muted);margin:0;font-size:13px}.wallet{background:linear-gradient(120deg,#7045e7,#37206f);border-radius:17px;padding:17px 20px;min-width:180px}.wallet small{opacity:.8}.wallet strong{display:block;font-size:25px;margin-top:6px}
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:26px}.quick button{background:var(--panel);border:1px solid var(--line);color:white;border-radius:13px;padding:15px;font-weight:700;cursor:pointer}.quick button:first-child{background:linear-gradient(120deg,#8057f5,#5d39d8);border:0}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:25px 0 14px}.section-head h2{font-size:19px;margin:0}.section-head span{color:var(--muted);font-size:12px}
+.filters{display:flex;gap:8px;overflow:auto;padding-bottom:12px}.filters button{white-space:nowrap;border:1px solid var(--line);background:var(--panel);color:#b8bfd0;padding:9px 14px;border-radius:20px;cursor:pointer}.filters button.active{background:#6d49df;color:white;border-color:#6d49df}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.card{background:#0e111a;border:1px solid #252b3a;border-radius:19px;padding:12px;min-width:0;transition:.18s}.card:hover{border-color:#7651e7;transform:translateY(-2px)}
+.art{height:145px;border-radius:15px;padding:17px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;font-weight:800;letter-spacing:.3px;color:#fff}.art:after{content:"";position:absolute;width:190px;height:190px;border-radius:50%;background:rgba(255,255,255,.09);right:-55px;top:-80px;box-shadow:-55px 80px 0 rgba(255,255,255,.05)}
+.chip{width:43px;height:31px;border-radius:8px;background:linear-gradient(135deg,#eee,#aaa);position:relative;z-index:1}.art-top,.art-bottom{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1;font-size:13px}.art-bottom{font-size:15px}
+.google{background:linear-gradient(130deg,#126b4a,#102f2a)}.code{background:linear-gradient(130deg,#63328a,#291b43)}.gift{background:linear-gradient(130deg,#8b671d,#392b0d)}.amex{background:linear-gradient(130deg,#087c7c,#103b47)}.master{background:linear-gradient(130deg,#8e2345,#321b2c)}.visa{background:linear-gradient(130deg,#2460a8,#13294e)}
+.name{font-size:13px;font-weight:700;margin:14px 3px 12px;min-height:17px}.meta{display:grid;grid-template-columns:1fr 1fr;gap:8px}.meta div{border:1px solid #222938;border-radius:12px;padding:10px;min-width:0}.meta small{display:block;color:#7d8799;font-size:9px;margin-bottom:9px}.meta b{font-size:12px;white-space:nowrap}
+.price-row{display:flex;align-items:end;justify-content:space-between;margin:13px 3px 2px}.price small{display:block;color:#788195;font-size:10px;margin-bottom:4px}.price strong{font-size:20px}.buy{border:0;background:linear-gradient(120deg,#8057f5,#6039df);color:#fff;border-radius:12px;padding:12px 16px;font-weight:700;cursor:pointer}
+.empty{color:var(--muted);text-align:center;padding:30px;display:none}.notice{color:#7f8798;font-size:11px;line-height:1.5;margin:24px 2px}
+.overlay{display:none;position:fixed;inset:0;background:#0009;z-index:9}.overlay.show{display:block}.drawer{position:fixed;z-index:10;left:-270px;top:0;bottom:0;width:250px;background:#0d1019;border-right:1px solid var(--line);padding:22px;transition:.2s}.drawer.open{left:0}.drawer .brand{margin:12px 0 28px}.drawer a{display:block;padding:14px;color:#c3c9d7;text-decoration:none;border-radius:10px}.drawer a:hover{background:#21183c}
+@media(min-width:800px){.menu-btn{display:none}}@media(max-width:799px){.sidebar{display:none}.main{padding:17px 13px}.welcome{align-items:flex-start;flex-direction:column}.wallet{width:100%}.art{height:125px}.quick{gap:8px}.quick button{padding:13px 6px;font-size:12px}}
+@media(max-width:370px){.grid{gap:9px}.card{padding:8px}.art{height:105px;padding:12px}.name{font-size:11px}.meta div{padding:8px}.meta b{font-size:10px}.price strong{font-size:17px}.buy{padding:10px 11px}}
+</style></head>
+<body>
+<header><div class="brand">KING <span>CARD</span></div><div class="right"><div class="balance-pill">₹ <span>0.00</span></div><button class="menu-btn" onclick="toggleMenu()">☰</button></div></header>
+<div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+<nav class="drawer" id="drawer"><div class="brand">KING <span>CARD</span></div><a href="#home" onclick="toggleMenu()">Dashboard</a><a href="#catalog" onclick="toggleMenu()">All Products</a><a href="#wallet" onclick="toggleMenu()">My Wallet</a><a href="#history" onclick="toggleMenu()">Orders</a><a href="#" onclick="logout()">Logout</a></nav>
+<div class="layout"><aside class="sidebar"><a class="active" href="#home">▦ &nbsp; Dashboard</a><a href="#catalog">▣ &nbsp; All Products</a><a href="#wallet">◈ &nbsp; My Wallet</a><a href="#history">◷ &nbsp; Order History</a><a href="#" onclick="logout()">↪ &nbsp; Logout</a></aside>
+<main class="main" id="home">
+<div class="welcome"><div><h1>Welcome to KING CARD</h1><p>Browse digital gift cards and virtual card products.</p></div><div class="wallet" id="wallet"><small>WALLET BALANCE</small><strong>₹0.00</strong></div></div>
+<div class="quick"><button onclick="goToDeposit()">＋ Add Money</button><button onclick="demoAction('Withdraw')">↗ Withdraw</button><button onclick="demoAction('My Orders')">▤ My Orders</button></div>
+<div class="section-head" id="catalog"><h2>Digital Products</h2><span>Prices in INR (₹)</span></div>
+<div class="filters" id="filters"><button class="active" data-filter="All">All</button><button data-filter="Google">Google Play</button><button data-filter="Code">Digital Gift</button><button data-filter="Gift">Gift Card</button><button data-filter="Amex">Amex</button><button data-filter="Mastercard">Mastercard</button><button data-filter="Visa">Visa</button></div>
+<div class="grid" id="products"></div><div class="empty" id="empty">No products found in this category.</div>
+<div class="section-head" id="history"><h2>Recent Activity</h2><span>Order history</span></div><div class="card" style="padding:18px;color:#929bad;font-size:13px">No orders yet. Your purchases will appear here.</div>
+<p class="notice">Demo dashboard: product prices are displayed in Indian Rupees. The first item in each category is set to ₹500 as requested. Buy, wallet, add-money and withdraw buttons are demo-only; no payment or delivery is processed until a secure backend and payment provider are configured.</p>
+</main></div>
+<script>
+const products=[
+['Google','Google Play Card','$250–$350',25,1],['Google','Google Play Card','$40–$500',30],['Google','Google Play Card','$500–$600',35],['Google','Google Play Card','$600–$700',40],['Google','Google Play Card','$700–$800',50],['Google','Google Play Card','$800–$900',60],['Google','Google Play Card','$900–$1000',65],['Google','Google Play Card','$1000–$1200',90],['Google','Google Play Card','$1200–$1500',120],
+['Code','Digital Gift','$100–$150',12,1],['Code','Digital Gift','$150–$200',18],['Code','Digital Gift','$200–$300',25],['Code','Digital Gift','$300–$450',30],['Code','Digital Gift','$500–$600',35],['Code','Digital Gift','$650–$800',45],
+['Gift','Digital Gift Card','$100–$200',16,1],['Gift','Digital Gift Card','$200–$300',20],['Gift','Digital Gift Card','$350–$450',25],['Gift','Digital Gift Card','$500–$600',32],['Gift','Digital Gift Card','$650–$800',40],['Gift','Digital Gift Card','$800–$1000',55],
+['Amex','Amex Digital Card','$100–$150',15,1],['Amex','Amex Digital Card','$150–$200',20],['Amex','Amex Digital Card','$200–$300',25],['Amex','Amex Digital Card','$300–$400',30],['Amex','Amex Digital Card','$500–$600',35],['Amex','Amex Digital Card','$700–$800',40],
+['Mastercard','Mastercard Digital Card','$100–$150',12,1],['Mastercard','Mastercard Digital Card','$150–$200',18],['Mastercard','Mastercard Digital Card','$200–$300',23],['Mastercard','Mastercard Digital Card','$300–$400',28],['Mastercard','Mastercard Digital Card','$500–$700',35],['Mastercard','Mastercard Digital Card','$700–$900',45],
+['Visa','Visa Digital Card','$150–$200',15,1],['Visa','Visa Digital Card','$175–$250',20],['Visa','Visa Digital Card','$100–$150',10],['Visa','Visa Digital Card','$200–$300',25],['Visa','Visa Digital Card','$250–$400',30],['Visa','Visa Digital Card','$175–$500',28]
+];
+const rate=92.86,css={Google:'google',Code:'code',Gift:'gift',Amex:'amex',Mastercard:'master',Visa:'visa'};
+function render(filter='All'){let list=products.filter(p=>filter==='All'||p[0]===filter);document.getElementById('products').innerHTML=list.map(p=>{let price=p[4]?'₹500':'₹'+Math.round(p[3]*rate).toLocaleString('en-IN');return `<article class="card"><div class="art ${css[p[0]]}"><div class="art-top"><span class="chip"></span><span>${p[0].toUpperCase()}</span></div><div class="art-bottom">${p[0].toUpperCase()}</div></div><div class="name">${p[1]}</div><div class="meta"><div><small>VALUE</small><b>${p[2]}</b></div><div><small>TYPE</small><b>${p[0]}</b></div></div><div class="price-row"><div class="price"><small>PRICE</small><strong>${price}</strong></div><button class="buy" onclick="buy('${p[1]}','${price}')">Buy</button></div></article>`}).join('');document.getElementById('empty').style.display=list.length?'none':'block'}
+document.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.filters button').forEach(x=>x.classList.remove('active'));b.classList.add('active');render(b.dataset.filter)});
+function goToDeposit(){window.location.href='./deposit.html';}
+function toggleMenu(){document.getElementById('drawer').classList.toggle('open');document.getElementById('overlay').classList.toggle('show')}
+function buy(title,price){sessionStorage.setItem('kingCardSelectedProduct',JSON.stringify({title:title,price:price}));goToDeposit();}
+function demoAction(a){if(a==='Add Money'){goToDeposit();return;}alert(a+' feature abhi connect nahi hai.');}
+function logout(){if(confirm('Logout from KING CARD?'))location.href='index.html'}
+render();
+</script></body></html>
