@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KING CARD | Login & Register</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--gold:#f6d58a;--gold2:#b77b25;--ink:#080a12;--muted:#a9adbd}
+body{min-height:100vh;padding:20px;background:radial-gradient(ellipse at top,#21143d 0%,#0b0b15 55%,#050509 100%);color:#fff;font-family:Inter,system-ui,Arial,sans-serif;display:flex;align-items:center;justify-content:center}
+.hidden{display:none!important}
+#introScreen{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;padding:26px;text-align:center;background:radial-gradient(ellipse at 50% 0%,#34204e 0%,#121321 45%,#06070d 100%);overflow:hidden;isolation:isolate}
+#introScreen:before{content:"";position:absolute;inset:18px;border:1px solid #e7c77b44;border-radius:28px;pointer-events:none}
+#introScreen:after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:#a56bff22;filter:blur(90px);top:5%;left:50%;transform:translateX(-50%);z-index:-1}
+.ambient{position:absolute;inset:0;pointer-events:none;background:linear-gradient(120deg,transparent 30%,#ffffff08 50%,transparent 70%);background-size:220% 100%;animation:shine 7s linear infinite}
+.intro-content{position:relative;z-index:1;width:min(100%,620px);padding:48px 28px 42px;animation:rise 1s cubic-bezier(.2,.8,.2,1) both}
+.made-by{font-size:clamp(23px,6vw,38px);font-weight:950;letter-spacing:clamp(2px,1vw,6px);text-transform:uppercase;line-height:1.15;color:var(--gold);text-shadow:0 0 24px #f2c66b55;margin:0 auto 34px}
+.made-by span{display:block;font-size:.48em;letter-spacing:5px;color:#f4eee1;margin-bottom:9px}
+.gold-rule{width:94px;height:2px;margin:0 auto 30px;background:linear-gradient(90deg,transparent,var(--gold),transparent);box-shadow:0 0 18px #f6d58a88}
+.intro-mark{width:96px;height:96px;margin:0 auto 22px;border-radius:28px;display:grid;place-items:center;font-size:55px;font-weight:950;color:#17101e;background:linear-gradient(145deg,#fff1c9,#d5a84e 52%,#8f5b1c);border:1px solid #fff0c0;box-shadow:0 12px 48px #d5a84e44,inset 0 2px 5px #fff9;transform:rotate(-4deg)}
+.intro-title{font-size:clamp(43px,11vw,76px);font-weight:1000;letter-spacing:clamp(2px,1vw,7px);line-height:1;margin-bottom:18px;text-shadow:0 8px 35px #0009}
+.intro-title span{background:linear-gradient(100deg,#fff0bd,#d7a84e,#fff0bd);-webkit-background-clip:text;background-clip:text;color:transparent}
+.owner-line{font-size:clamp(12px,3vw,15px);letter-spacing:4px;color:#d9cba8;font-weight:800;margin:0 0 17px}
+.intro-sub{color:#b9b7c8;line-height:1.7;font-size:15px;margin-bottom:32px}
+.enter-btn{min-width:220px;padding:17px 30px;border-radius:14px;color:#17101e;background:linear-gradient(110deg,#fff0bd,#d5a84e 55%,#f4d58e);box-shadow:0 10px 32px #d5a84e33,inset 0 1px 0 #fff;font-size:14px;font-weight:950;letter-spacing:2px;border:1px solid #ffe8a9;transition:transform .2s,box-shadow .2s}
+.enter-btn:hover{transform:translateY(-3px);box-shadow:0 15px 40px #d5a84e55}
+.intro-foot{margin-top:28px;color:#77788b;font-size:10px;letter-spacing:3px;text-transform:uppercase}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+@keyframes shine{0%{background-position:150% 0}100%{background-position:-150% 0}}
+#authApp{width:100%;display:flex;justify-content:center}
+.card{width:100%;max-width:520px;padding:32px 24px;background:rgba(13,15,26,.97);border:1px solid #29263b;border-radius:25px;box-shadow:0 18px 55px #0009}
+.logo{display:flex;justify-content:center;align-items:center;gap:12px;margin-bottom:28px;font-size:25px;font-weight:800;letter-spacing:.5px}
+.logo-icon{width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,#a47aff,#5b35d8);display:grid;place-items:center;font-size:25px}
+.logo span{color:#a47aff}h1{text-align:center;font-size:29px;margin-bottom:10px}.sub{text-align:center;color:#9999ad;line-height:1.5;margin-bottom:28px}
+.field{margin-bottom:18px}label{display:block;margin-bottom:8px;color:#c4c2d1;font-size:14px}
+input{width:100%;height:54px;border-radius:13px;border:1px solid #343348;background:#171724;color:white;padding:0 15px;font-size:16px;outline:none}input:focus{border-color:#9870ff;box-shadow:0 0 0 2px #9870ff22}input::placeholder{color:#77778a}
+.row{display:flex;align-items:center;gap:9px;margin:10px 0 20px;color:#aaa9bb;font-size:14px}.row input{width:17px;height:17px;accent-color:#9165f5}
+.actions{display:flex;gap:12px;margin-top:22px}button{min-height:52px;border:0;border-radius:13px;padding:0 18px;font-size:16px;font-weight:700;cursor:pointer}.primary{flex:1;background:linear-gradient(120deg,#9a6cff,#623ce0);color:white}.secondary{background:#1c1930;border:1px solid #514078;color:#c6adff}button:disabled{opacity:.6;cursor:wait}
+#notice{display:none;padding:13px 14px;margin:0 0 20px;border-radius:12px;line-height:1.45;font-size:14px;overflow-wrap:anywhere}#notice.show{display:block}#notice.success{background:#102c20;border:1px solid #24734a;color:#9ff0bd}#notice.error{background:#35191e;border:1px solid #8b3946;color:#ffb4bd}
+.switch{text-align:center;color:#9999ad;font-size:14px;margin-top:23px}.switch button{min-height:38px;margin-left:6px;padding:0 12px;font-size:14px}.note{text-align:center;color:#68687c;font-size:12px;margin-top:24px}
+@media(max-width:380px){.intro-content{padding:35px 16px}.made-by{margin-bottom:26px}.card{padding:27px 18px}.actions{gap:8px}button{font-size:14px}}
+</style>
+</head>
+<body>
+<section id="introScreen">
+  <div class="ambient"></div>
+  <div class="intro-content">
+    <div class="made-by"><span>EXCLUSIVELY CREATED BY</span>AKIFF RAHI</div>
+    <div class="gold-rule"></div>
+    <div class="intro-mark">K</div>
+    <div class="intro-title">KING <span>CARD</span></div>
+    <p class="owner-line">PREMIUM DIGITAL EXPERIENCE</p>
+    <p class="intro-sub">Welcome to the official KING CARD portal.<br>Step inside and explore.</p>
+    <button class="enter-btn" id="enterSite" type="button">ENTER WEBSITE&nbsp; →</button>
+    <div class="intro-foot">WELCOME • KING CARD</div>
+  </div>
+</section>
+<div id="authApp" class="hidden">
+<main class="card">
+  <div class="logo"><div class="logo-icon">K</div><div>KING<span>CARD</span></div></div>
+  <div id="notice" role="status" aria-live="polite"></div>
+
+  <section id="loginSection">
+    <h1>Welcome Back</h1>
+    <p class="sub">Login to continue to your KING CARD account.</p>
+    <form id="loginForm">
+      <div class="field">
+        <label for="loginEmail">E-mail Address</label>
+        <input id="loginEmail" type="email" autocomplete="username" placeholder="Enter your e-mail" required>
+      </div>
+      <div class="field">
+        <label for="loginPassword">Password</label>
+        <input id="loginPassword" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+      </div>
+      <label class="row"><input id="rememberMe" type="checkbox" checked> Keep me signed in</label>
+      <div class="actions">
+        <button class="primary" id="loginBtn" type="submit">Login</button>
+        <button class="secondary" id="showRegister" type="button">Register</button>
+      </div>
+    </form>
+    <p class="switch">Don't have an account? <button class="secondary" id="showRegister2" type="button">Create account</button></p>
+  </section>
+
+  <section id="registerSection" class="hidden">
+    <h1>Create Account</h1>
+    <p class="sub">Create your KING CARD account to get started.</p>
+    <form id="registerForm">
+      <div class="field"><label for="username">Username</label><input id="username" type="text" placeholder="Choose a username" minlength="3" maxlength="30" required></div>
+      <div class="field"><label for="firstName">First Name</label><input id="firstName" type="text" placeholder="First name" required></div>
+      <div class="field"><label for="lastName">Last Name</label><input id="lastName" type="text" placeholder="Last name" required></div>
+      <div class="field"><label for="registerEmail">E-mail Address</label><input id="registerEmail" type="email" autocomplete="email" placeholder="Enter your e-mail" required></div>
+      <div class="field"><label for="registerPassword">Password</label><input id="registerPassword" type="password" autocomplete="new-password" placeholder="At least 6 characters" minlength="6" required></div>
+      <div class="field"><label for="confirmPassword">Confirm Password</label><input id="confirmPassword" type="password" autocomplete="new-password" placeholder="Enter password again" minlength="6" required></div>
+      <div class="actions">
+        <button class="primary" id="registerBtn" type="submit">Create Account</button>
+        <button class="secondary" id="showLogin" type="button">Login</button>
+      </div>
+    </form>
+    <p class="switch">Already have an account? <button class="secondary" id="showLogin2" type="button">Login</button></p>
+  </section>
+  <p class="note">KING CARD Account</p>
+</main>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
+import {
+  getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword,
+  setPersistence, browserLocalPersistence, browserSessionPersistence, updateProfile
+} from "https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDs3k_Gp2mxCqQ8h0Gtwt6hIlfgDzXZkj0",
+  authDomain: "ffindiaglory.firebaseapp.com",
+  projectId: "ffindiaglory",
+  storageBucket: "ffindiaglory.firebasestorage.app",
+  messagingSenderId: "983153794186",
+  appId: "1:983153794186:web:de630f96b6eb90a47b2173",
+  measurementId: "G-WL6LQFHXEG"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+document.getElementById("enterSite").addEventListener("click", () => {
+  document.getElementById("introScreen").classList.add("hidden");
+  document.getElementById("authApp").classList.remove("hidden");
+});
+
+const loginSection = document.getElementById("loginSection");
+const registerSection = document.getElementById("registerSection");
+const notice = document.getElementById("notice");
+
+function message(text, type="success") {
+  notice.textContent = text;
+  notice.className = "show " + type;
+}
+function clearMessage() {
+  notice.textContent = "";
+  notice.className = "";
+}
+function openRegister() {
+  clearMessage();
+  loginSection.classList.add("hidden");
+  registerSection.classList.remove("hidden");
+  window.scrollTo(0,0);
+}
+function openLogin(keepNotice=false) {
+  if (!keepNotice) clearMessage();
+  registerSection.classList.add("hidden");
+  loginSection.classList.remove("hidden");
+  window.scrollTo(0,0);
+}
+
+document.getElementById("showRegister").addEventListener("click", openRegister);
+document.getElementById("showRegister2").addEventListener("click", openRegister);
+document.getElementById("showLogin").addEventListener("click", () => openLogin());
+document.getElementById("showLogin2").addEventListener("click", () => openLogin());
+
+function friendlyError(error) {
+  const code = error?.code || "";
+  const errors = {
+    "auth/invalid-email": "E-mail address sahi enter karo.",
+    "auth/user-not-found": "Is e-mail se account nahi mila.",
+    "auth/wrong-password": "Password galat hai.",
+    "auth/invalid-credential": "E-mail ya password galat hai.",
+    "auth/email-already-in-use": "Is e-mail se account pehle se bana hua hai. Login karo.",
+    "auth/weak-password": "Password kam se kam 6 characters ka hona chahiye.",
+    "auth/network-request-failed": "Internet connection check karke dobara try karo.",
+    "auth/too-many-requests": "Bahut attempts ho gaye. Thodi der baad try karo.",
+    "auth/operation-not-allowed": "Firebase Console mein Email/Password sign-in enable karo.",
+    "auth/unauthorized-domain": "Firebase Authentication ke Authorized domains mein website ka domain add karo."
+  };
+  return errors[code] || ("Error: " + (error?.message || "Kuch problem aa gayi."));
+}
+
+document.getElementById("registerForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  clearMessage();
+
+  const username = document.getElementById("username").value.trim();
+  const firstName = document.getElementById("firstName").value.trim();
+  const lastName = document.getElementById("lastName").value.trim();
+  const email = document.getElementById("registerEmail").value.trim();
+  const password = document.getElementById("registerPassword").value;
+  const confirm = document.getElementById("confirmPassword").value;
+
+  if (username.length < 3) return message("Username kam se kam 3 characters ka rakho.", "error");
+  if (password !== confirm) return message("Password aur Confirm Password match nahi kar rahe.", "error");
+
+  const button = document.getElementById("registerBtn");
+  button.disabled = true;
+  button.textContent = "Creating account...";
+  try {
+    const credential = await createUserWithEmailAndPassword(auth, email, password);
+    await updateProfile(credential.user, { displayName: username });
+    await auth.signOut();
+    document.getElementById("registerForm").reset();
+    document.getElementById("loginEmail").value = email;
+    openLogin(true);
+    message("Your account created. Please login.", "success");
+  } catch (error) {
+    message(friendlyError(error), "error");
+  } finally {
+    button.disabled = false;
+    button.textContent = "Create Account";
+  }
+});
+
+document.getElementById("loginForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  clearMessage();
+
+  const email = document.getElementById("loginEmail").value.trim();
+  const password = document.getElementById("loginPassword").value;
+  const button = document.getElementById("loginBtn");
+  button.disabled = true;
+  button.textContent = "Please wait...";
+
+  try {
+    const persistence = document.getElementById("rememberMe").checked
+      ? browserLocalPersistence : browserSessionPersistence;
+    await setPersistence(auth, persistence);
+    await signInWithEmailAndPassword(auth, email, password);
+    message("Login successfully! Opening your dashboard...", "success");
+    setTimeout(() => {
+      window.location.href = "dashboard-3.html";
+    }, 1200);
+  } catch (error) {
+    message(friendlyError(error), "error");
+    button.disabled = false;
+    button.textContent = "Login";
+  }
+});
+</script>
+</body>
+</html>
